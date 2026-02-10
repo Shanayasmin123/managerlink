@@ -19,23 +19,44 @@ export default function LinkItem({ link, onToggle }) {
     <div
       ref={setNodeRef}
       style={style}
-      {...attributes}
-      {...listeners}
-      className={`bg-white p-4 rounded-xl shadow flex items-center justify-between
-        cursor-grab transition-opacity duration-200
+      className={`bg-white p-4 rounded-xl shadow
+        flex items-center justify-between
         ${!link.enabled ? "opacity-50" : ""}`}
     >
-      {/* LEFT CONTENT */}
-      <div>
-        <p className="font-semibold">{link.title}</p>
-        <p className="text-sm text-gray-500">{link.url}</p>
+      {/* LEFT: DRAG HANDLE ONLY */}
+      <div className="flex items-center gap-3">
+        <span
+          {...attributes}
+          {...listeners}
+          className="cursor-grab text-xl select-none touch-manipulation"
+        >
+          ☰
+        </span>
+
+        <div>
+          <p className="font-semibold">{link.title}</p>
+          <p className="text-sm text-gray-500">{link.url}</p>
+        </div>
       </div>
 
-      {/* TOGGLE  */}
+      {/* RIGHT: TOGGLE (HARD STOP EVENTS) */}
       <button
-        onPointerDown={(e) => e.stopPropagation()}  
-        onClick={() => onToggle(link.id)}
-        className={`relative w-12 h-6 rounded-full transition-colors duration-300
+        type="button"
+        onPointerDown={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        }}
+        onTouchStart={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        }}
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          onToggle(link.id);
+        }}
+        className={`relative w-12 h-6 rounded-full
+          transition-colors duration-300
           ${link.enabled ? "bg-purple-600" : "bg-gray-300"}`}
       >
         <span
